@@ -1,0 +1,39 @@
+models:
+  - name: fct_orders
+    description: "Факт-таблиця: одне замовлення = один рядок."
+    columns:
+      - name: order_id
+        description: "Первинний ключ замовлення."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Зовнішній ключ на клієнта."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: status
+        description: "Статус замовлення."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'returned', 'placed', 'shipped']
+      - name: payment_method
+        description: "Спосіб оплати."
+      - name: amount
+        description: "Сума платежу."
+
+  - name: dim_customers
+    description: "Вітрина клієнтів із метриками та LTV."
+    columns:
+      - name: customer_id
+        description: "Первинний ключ клієнта."
+        data_tests:
+          - unique
+          - not_null
+      - name: number_of_orders
+        description: "Кількість замовлень будь-яких статусів."
+      - name: total_lifetime_value
+        description: "Сума платежів за completed; 0, якщо замовлень немає."

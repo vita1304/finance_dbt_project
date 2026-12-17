@@ -1,0 +1,39 @@
+models:
+  - name: stg_customers
+    description: "Клієнти після первинного очищення."
+    columns:
+      - name: customer_id
+        description: "Первинний ключ клієнта."
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Email клієнта; частина значень навмисно некоректна."
+
+  - name: stg_orders
+    description: "Замовлення: order_id, customer_id, order_date, status."
+    columns:
+      - name: order_id
+        description: "Первинний ключ замовлення."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Клієнт, який зробив замовлення."
+      - name: status
+        description: "Статус замовлення."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'returned', 'placed', 'shipped']
+
+  - name: stg_payments
+    description: "Платежі; amount конвертовано з центів макросом."
+    columns:
+      - name: payment_id
+        description: "Первинний ключ платежу."
+        data_tests:
+          - unique
+          - not_null
+      - name: amount
+        description: "Сума платежу після cents_to_dollars."
